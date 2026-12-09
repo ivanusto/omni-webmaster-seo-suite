@@ -83,7 +83,7 @@ class Omni_Slug_Converter {
             // Uniqueness is guaranteed by core's wp_unique_post_slug, which
             // only appends "-2" on an actual collision — no ID suffix needed
             if ( '' !== $base_slug ) {
-                $data['post_name'] = $base_slug;
+                $data['post_name'] = $this->avoid_reserved_slug( $base_slug );
             }
         }
 
@@ -202,6 +202,27 @@ class Omni_Slug_Converter {
         }
 
         return false;
+    }
+
+    /**
+     * WordPress 7.2 serves a random post at /random/ (the base can be changed
+     * with the wp_random_base option). A published page, or a post when post
+     * permalinks share that base, that takes the slug drops the rule for the
+     * whole site, so a title translated to "random" must not claim it.
+     */
+    private function avoid_reserved_slug( $slug ) {
+        global $wp_rewrite;
+
+        $reserved = 'random';
+        if ( $wp_rewrite instanceof WP_Rewrite && method_exists( $wp_rewrite, 'get_random_base' ) ) {
+            $reserved = (string) $wp_rewrite->get_random_base();
+        }
+
+        if ( '' !== $reserved && $slug === $reserved ) {
+            $slug .= '-2';
+        }
+
+        return $slug;
     }
 
     /**

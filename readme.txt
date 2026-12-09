@@ -2,9 +2,9 @@
 Contributors: ivanusto
 Tags: seo, performance, comments, thumbnails, translation
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.8.1
+Stable tag: 2.8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,6 +117,10 @@ Only if your theme does not already output them. Open any post, view its page so
 No. This plugin uses a clean, unified settings array (`omni_webmaster_settings`) to prevent database clutter. You will need to check the desired options in the new admin settings panel.
 
 == Changelog ==
+
+= 2.8.2 =
+* Tested with WordPress 7.2.
+* Fixed: on WordPress 7.2, a Chinese, Japanese or Korean title that translates to "random" (for example 隨機) got the slug `random`. A published page with that slug, or a post when post permalinks share the base, turns off the new site-wide /random/ address. The slug converter now uses `random-2` in that case, and follows the base when the site changes it.
 
 = 2.8.1 =
 * Fixed: with seven tabs the settings page ran wider than the screen. The tabs now wrap, four per row on wide screens, two per row below 782 px and one per row on phones.
